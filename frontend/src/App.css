@@ -1,0 +1,140 @@
+.App {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.game-view {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.game-header {
+  background-color: #2c3e50;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.game-header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.game-info {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.game-content {
+  flex: 1;
+  display: flex;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+.game-board-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.game-sidebar {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.game-sidebar > div {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.turn-timer h3,
+.game-status h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.2rem;
+  color: #2c3e50;
+}
+
+.timer-display {
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-align: center;
+  color: #e74c3c;
+  font-family: monospace;
+}
+
+.move-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.move-controls button {
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submit-moves {
+  background-color: #27ae60;
+  color: white;
+}
+
+.submit-moves:hover {
+  background-color: #229954;
+}
+
+.clear-moves {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.clear-moves:hover {
+  background-color: #c0392b;
+}
+
+.loading,
+.error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-size: 1.5rem;
+}
+
+.error {
+  color: #e74c3c;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+  .game-content {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .game-sidebar {
+    width: 100%;
+    max-width: 600px;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  
+  .game-sidebar > div {
+    flex: 1;
+    min-width: 250px;
+  }
+}

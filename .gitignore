@@ -1,0 +1,227 @@
+# Python / FastAPI Backend
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+*.log
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Node / React Frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+.npm
+.yarn-integrity
+*.tsbuildinfo
+.eslintcache
+.cache
+.parcel-cache
+.next
+.nuxt
+.vuepress/dist
+.serverless/
+.fusebox/
+.dynamodb/
+.tern-port
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# Build outputs
+dist/
+build/
+out/
+.output
+.vercel
+*.local
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+*.env
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+*.sublime-project
+.history
+.ionide
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.AppleDouble
+.LSOverride
+Icon
+.DocumentRevisions-V100
+.fseventsd
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Firebase
+.firebase/
+.firebaserc
+firebase-debug.log
+firestore-debug.log
+firestore.indexes.json
+firestore.rules
+ui-debug.log
+database-debug.log
+pubsub-debug.log
+
+# Google Cloud
+.gcloudignore
+app.yaml
+*.serviceaccount.json
+*-key.json
+gcs-keyfile.json
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Testing
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+playwright/.cache/
+e2e/videos/
+e2e/screenshots/
+cypress/videos/
+cypress/screenshots/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Redis
+dump.rdb
+redis.conf.local
+
+# Misc
+*.pem
+*.key
+*.crt
+*.cert
+.cache/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.orig
+.env.backup
+
+# Production builds
+/backend/static/
+/frontend/build/
+/frontend/.next/
+/frontend/out/
+
+# Local development
+.env.development
+.env.staging
+local-notes.md
+TODO.md
+scratch/
+
+# PWA
+public/precache-manifest.*
+public/service-worker.js
+public/workbox-*.js
+
+# Storybook
+storybook-static/
+.storybook/out/
+
+# Python virtual environments (additional patterns)
+Pipfile.lock
+poetry.lock
+pdm.lock
+.pdm.toml
+.ruff_cache/
+
+# Terraform (if using for GCP infrastructure)
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+*.tfplan
+*.tfvars
+!example.tfvars
+
+# Jupyter Notebooks (for data analysis)
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ML/AI Models (for future AI implementation)
+models/
+*.h5
+*.pkl
+*.joblib
+*.onnx
+checkpoint/
+
+# Game-specific
+/replays/*.json
+/game-logs/
+/analytics-export/
+*.replay
+debug-games/
+test-boards/

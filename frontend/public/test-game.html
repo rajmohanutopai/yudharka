@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Game</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <h1>Simple Test Game</h1>
+    <div id="status">Connecting...</div>
+    <div id="game-info"></div>
+    <div id="error" style="color: red;"></div>
+    
+    <script>
+        // Direct test without React
+        window.onload = async function() {
+            const statusDiv = document.getElementById('status');
+            const gameInfoDiv = document.getElementById('game-info');
+            const errorDiv = document.getElementById('error');
+            
+            try {
+                // Test API first
+                statusDiv.textContent = 'Testing API...';
+                const response = await fetch('http://localhost:8015/api/games/test/test-game-id');
+                const data = await response.json();
+                
+                statusDiv.textContent = 'API connected, testing WebSocket...';
+                gameInfoDiv.innerHTML = `
+                    <p>Game Status: ${data.game.status}</p>
+                    <p>Current Turn: ${data.game.current_turn}</p>
+                    <p>Pieces: ${data.game.board_state.pieces.length}</p>
+                `;
+                
+                // Test WebSocket
+                const ws = new WebSocket('ws://localhost:8015/ws/games/test-game-id?token=white');
+                
+                ws.onopen = () => {
+                    statusDiv.textContent = 'WebSocket connected!';
+                };
+                
+                ws.onmessage = (event) => {
+                    const msg = JSON.parse(event.data);
+                    if (msg.type === 'game:state') {
+                        statusDiv.textContent = 'Game loaded successfully!';
+                        gameInfoDiv.innerHTML += `<p>Your Color: ${msg.your_color}</p>`;
+                    }
+                };
+                
+                ws.onerror = (error) => {
+                    errorDiv.textContent = 'WebSocket error: ' + error;
+                };
+                
+            } catch (error) {
+                errorDiv.textContent = 'Error: ' + error.message;
+            }
+        };
+    </script>
+</body>
+</html>

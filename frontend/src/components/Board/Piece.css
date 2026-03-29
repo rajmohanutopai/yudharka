@@ -1,0 +1,146 @@
+.piece {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: transform 0.2s ease;
+}
+
+.piece:hover {
+  transform: scale(1.1);
+}
+
+.piece-symbol {
+  font-size: 36px;
+  line-height: 1;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+/* Piece colors */
+.piece.white .piece-symbol {
+  color: #fff;
+  filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+.piece.black .piece-symbol {
+  color: #333;
+  filter: drop-shadow(1px 1px 2px rgba(255, 255, 255, 0.3));
+}
+
+/* Special styling for piece types */
+.piece.heavy_cavalry .piece-symbol {
+  font-weight: bold;
+  font-size: 40px;
+}
+
+.piece.king .piece-symbol {
+  font-size: 42px;
+  filter: drop-shadow(0 0 8px gold);
+}
+
+/* Owned pieces have a subtle glow */
+.piece.owned {
+  filter: drop-shadow(0 0 4px rgba(0, 255, 0, 0.3));
+}
+
+/* Planned move state */
+.piece.planned {
+  opacity: 0.7;
+  transform: scale(0.9);
+}
+
+/* Captured pieces */
+.piece.captured {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Facing indicator */
+.facing-indicator {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 8px solid rgba(255, 0, 0, 0.5);
+  top: 2px;
+  pointer-events: none;
+}
+
+/* Siege engine charge indicator */
+.siege-charge {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  background-color: rgba(255, 165, 0, 0.8);
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+
+/* War elephant damage indicator */
+.elephant-damage {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  background-color: rgba(255, 0, 0, 0.8);
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+
+/* Planned move arrow */
+.planned-move-arrow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.planned-move-arrow::after {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  color: rgba(0, 0, 255, 0.5);
+  font-weight: bold;
+}
+
+/* Animation for pieces under attack */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+.piece.under-attack {
+  animation: shake 0.3s ease-in-out infinite;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .piece-symbol {
+    font-size: 24px;
+  }
+  
+  .piece.heavy_cavalry .piece-symbol,
+  .piece.king .piece-symbol {
+    font-size: 28px;
+  }
+  
+  .siege-charge,
+  .elephant-damage {
+    font-size: 8px;
+    padding: 1px 2px;
+  }
+}

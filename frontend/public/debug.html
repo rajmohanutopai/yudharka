@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Debug</title>
+    <style>
+        body { font-family: monospace; padding: 20px; }
+        .log { margin: 5px 0; padding: 5px; background: #f0f0f0; }
+        .error { background: #ffe0e0; }
+        .success { background: #e0ffe0; }
+        button { margin: 10px 5px; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>WebSocket Debug Test</h1>
+    <div>
+        <button onclick="testAPI()">Test API</button>
+        <button onclick="testWebSocket()">Test WebSocket</button>
+        <button onclick="clearLogs()">Clear Logs</button>
+    </div>
+    <div id="logs"></div>
+
+    <script>
+        const logsDiv = document.getElementById('logs');
+        
+        function log(message, type = '') {
+            const div = document.createElement('div');
+            div.className = 'log ' + type;
+            div.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logsDiv.appendChild(div);
+            console.log(message);
+        }
+        
+        function clearLogs() {
+            logsDiv.innerHTML = '';
+        }
+        
+        async function testAPI() {
+            log('Testing API...');
+            try {
+                const response = await fetch('http://localhost:8015/api/games/test/test-game-id');
+                const data = await response.json();
+                log(`API Response: ${response.status} - ${data.game.status}`, 'success');
+                log(`Pieces: ${data.game.board_state.pieces.length}`, 'success');
+            } catch (error) {
+                log(`API Error: ${error.message}`, 'error');
+            }
+        }
+        
+        function testWebSocket() {
+            log('Testing WebSocket...');
+            
+            const ws = new WebSocket('ws://localhost:8015/ws/games/test-game-id?token=white');
+            
+            ws.onopen = () => {
+                log('WebSocket connected!', 'success');
+            };
+            
+            ws.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                log(`Received: ${data.type}`, 'success');
+                if (data.type === 'game:state') {
+                    log(`Your color: ${data.your_color}`, 'success');
+                    log(`Current turn: ${data.game.current_turn}`, 'success');
+                }
+            };
+            
+            ws.onerror = (error) => {
+                log(`WebSocket error: ${error}`, 'error');
+            };
+            
+            ws.onclose = (event) => {
+                log(`WebSocket closed: ${event.code} - ${event.reason}`, event.code === 1000 ? '' : 'error');
+            };
+        }
+    </script>
+</body>
+</html>
